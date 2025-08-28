@@ -1,0 +1,5 @@
+^.*\.Rproj$
+^app\.R$
+^rsconnect$
+^\.rscignore$
+^\.Rproj\.user$

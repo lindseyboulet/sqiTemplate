@@ -1,0 +1,11 @@
+{
+  "context_id": "editor_context",
+  "documents": [
+    {
+      "path": "dev/01_dev.R",
+      "cursor_position": [0, 0],
+      "scroll_position": [0, 0],
+      "selection": [[0, 0], [0, 0]]
+    }
+  ]
+}

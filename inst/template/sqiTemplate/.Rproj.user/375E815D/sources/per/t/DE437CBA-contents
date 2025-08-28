@@ -1,0 +1,47 @@
+#' @export
+create_sqi_dashboard <- function(path, package_name = "myDashboard") {
+  if (!"sqiTemplate" %in% .packages()) {
+    library(sqiTemplate)  # ensures the namespace is loaded if not already
+  }
+  
+  template_path <- system.file("template", "sqiTemplate", package = "sqiTemplate")
+  if (template_path == "") stop("Template path not found in package.")
+  
+  # Copy the full template into the destination
+  fs::dir_copy(template_path, path)
+  
+  # Path to the DESCRIPTION file in the new project
+  desc_file <- file.path(path, "DESCRIPTION")
+  
+  # Create or patch the DESCRIPTION file
+  if (!file.exists(desc_file)) {
+    # Minimal fallback DESCRIPTION
+    desc_lines <- c(
+      paste0("Package: ", package_name),
+      "Title: A New SQI Dashboard",
+      "Version: 0.0.0.9000",
+      'Authors@R: person("Your", "Name", email = "you@example.com", role = c("aut", "cre"))',
+      "Description: A graveler-based shiny dashboard scaffold.",
+      "License: MIT",
+      "Encoding: UTF-8",
+      "LazyData: true"
+    )
+    writeLines(desc_lines, desc_file)
+  } else {
+    # Patch existing DESCRIPTION with new package name
+    desc <- readLines(desc_file)
+    desc <- gsub("^Package:.*", paste0("Package: ", package_name), desc)
+    writeLines(desc, desc_file)
+  }
+  
+  # Update golem-config.yml if it exists
+  golem_config <- file.path(path, "inst", "golem-config.yml")
+  if (file.exists(golem_config)) {
+    config <- readLines(golem_config)
+    config <- gsub("^golem_name:.*", paste0("golem_name: ", package_name), config)
+    writeLines(config, golem_config)
+  }
+  
+  
+  cli::cli_alert_success("Created new dashboard at {.path {path}}")
+}

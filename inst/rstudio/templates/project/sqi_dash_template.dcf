@@ -1,0 +1,5 @@
+Name: SQI Dashboard Template
+Title: SQI Shiny Dashboard
+Description: A golem/graveler-based shiny dashboard template for rapid dashboard development.
+Binding: create_sqi_dashboard
+Icon: sqi_logo.jpg
