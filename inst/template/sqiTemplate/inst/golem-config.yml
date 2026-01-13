@@ -1,5 +1,11 @@
 default:
-  golem_name: myapp
+  golem_name: "{{PACKAGE_NAME}}"
   golem_version: 0.0.0.9000
   app_prod: no
-  golem_wd: !expr getwd()
+  dashboard_title: "{{DASHBOARD_TITLE}}"
+
+production:
+  app_prod: yes
+
+dev:
+  golem_wd: !expr golem::pkg_path()

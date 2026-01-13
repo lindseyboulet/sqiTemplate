@@ -1,7 +1,8 @@
 default:
-  golem_name: shinyexample
+  golem_name: SQI
   golem_version: 0.0.0.9000
   app_prod: no
+  dashboard_title: "{{DASHBOARD_TITLE}}"
 
 production:
   app_prod: yes

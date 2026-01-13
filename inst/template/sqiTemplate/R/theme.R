@@ -132,7 +132,7 @@ theme_dashboard <- function() {
         $(document).ready(function() {
           var logo = $('<img>', {
             id: 'header-logo',
-            src: 'SQI-watermark-vector.png'
+            src: 'www/SQI-watermark-vector.png'
           });
           $('.navbar').append(logo);
         });

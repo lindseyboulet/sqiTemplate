@@ -1,9 +1,10 @@
-#' Create a new Shiny dashboard project from the SQI template
-#'
-#' @param path Destination path for the new app
-#' @param package_name New name for the app/package
-#' @export
-create_sqi_dashboard <- function(path, package_name = "myDashboard") {
+  #' Create a new SQI dashboard project from the template
+  #'
+  #' @param path Project directory to create
+  #' @param name Project name
+  #' @param ... Unused (for RStudio template binding compatibility)
+  #' @export
+create_sqi_project <- function(path, package_name = "myDashboard") {
   template_path <- system.file("template", "sqiTemplate", package = "sqiTemplate")
   
   if (template_path == "") stop("Template path not found in package.")
