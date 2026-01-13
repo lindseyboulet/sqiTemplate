@@ -1,4 +1,15 @@
-.Rproj.user
+# RStudio
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
+
+# renv
+renv/
+
+# SQI template startup marker
+.sqi_opened_dev
+
+# R package build junk
+*.rdb
+*.rdx
